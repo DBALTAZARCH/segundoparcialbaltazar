@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">📰 Últimos Posts</h2>
+
+{% for post in posts %}
+<div class="card mb-4 shadow-sm border-0 rounded-3">
+  <div class="card-body">
+    <h4 class="card-title text-primary">
+      <i class="bi bi-pencil-square me-2"></i> {{ post.title }}
+    </h4>
+    <p class="card-text mt-3">{{ post.content }}</p>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+      <small class="text-muted">
+        <i class="bi bi-person-circle me-1"></i> {{ post.username }}
+        <span class="mx-2">|</span>
+        <i class="bi bi-calendar3 me-1"></i> {{ post.created_at }}
+      </small>
+    </div>
+  </div>
+</div>
+{% else %}
+<div class="alert alert-warning text-center">
+  <i class="bi bi-info-circle"></i> No hay publicaciones todavía.
+</div>
+{% endfor %}
+{% endblock %}
